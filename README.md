@@ -85,7 +85,7 @@ Chạy trên máy: `npm run serve` rồi mở `http://localhost:8080`. Trang dù
 ## Phát triển
 
 ```bash
-npm test        # 39 test, chạy bằng node:test, không cần cài gì thêm
+npm test        # 42 test, chạy bằng node:test, không cần cài gì thêm
 npm run check   # kiểm tra config.json và config.example.json
 npm run serve   # server tĩnh ở cổng 8080
 ```

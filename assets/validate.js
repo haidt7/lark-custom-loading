@@ -49,7 +49,7 @@ export function validateConfig(config, now = Date.now()) {
   if (config.defaults !== undefined && (typeof d !== 'object' || Array.isArray(d))) err('defaults phải là object.');
   for (const k of Object.keys(d)) if (!DEFAULT_KEYS.has(k)) warn(`defaults.${k}: khoá lạ, sẽ bị bỏ qua.`);
   checkOptions(d, 'defaults', err);
-  if (d.allowQueryTarget === true && hosts.some((h) => ['*.larksuite.com', '*.feishu.cn', '*.larkoffice.com'].includes(h))) {
+  if ((d.allowQueryTarget ?? true) === true && hosts.some((h) => ['*.larksuite.com', '*.feishu.cn', '*.larkoffice.com'].includes(h))) {
     warn('allowQueryTarget=true với *.larksuite.com: ai cũng tạo được link chờ tới bất kỳ tenant Lark nào. Cân nhắc tắt hoặc chỉ cho phép tenant của bạn.');
   }
 

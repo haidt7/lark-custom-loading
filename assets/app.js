@@ -9,7 +9,9 @@ const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').ma
 
 async function loadConfig() {
   try {
-    const res = await fetch('config.json', { cache: 'no-store' });
+    // ?demo=1 dùng config mẫu (để các thẻ trên Link Hub demo bấm được).
+    const file = new URLSearchParams(window.location.search).get('demo') === '1' ? 'config.example.json' : 'config.json';
+    const res = await fetch(file, { cache: 'no-store' });
     if (!res.ok) throw new Error(String(res.status));
     return { config: await res.json(), failed: false };
   } catch {

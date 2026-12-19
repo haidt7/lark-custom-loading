@@ -6,6 +6,8 @@ import { pickLang, t, MESSAGES } from '../assets/i18n.js';
 
 const realConfig = JSON.parse(readFileSync(new URL('../config.json', import.meta.url), 'utf8'));
 const exampleConfig = JSON.parse(readFileSync(new URL('../config.example.json', import.meta.url), 'utf8'));
+// Config thật nhưng allowlist rộng, để thử ?to= với tenant mẫu.
+const openConfig = { ...realConfig, allowedHosts: ['*.larksuite.com', '*.feishu.cn'] };
 const CHROME = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36';
 const LARK = 'Mozilla/5.0 Chrome/120 Lark/7.20.5';
 
@@ -23,6 +25,7 @@ test('noscript fallback trong index.html khớp với route mặc định', () =
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const href = realConfig.routes[realConfig.defaultRoute].to;
   assert.ok(html.includes(`url=${href}`), 'meta refresh phải trỏ tới route mặc định');
+  assert.ok(html.includes(`FALLBACK_URL = '${href}'`), 'script dự phòng phải trỏ tới route mặc định');
 });
 
 test('route theo ?r=', () => {
@@ -56,7 +59,7 @@ test('?to= chặn open redirect sang domain lạ', () => {
 
 test('?to= hợp lệ + tuỳ chọn qua URL', () => {
   const to = 'https://acme.sg.larksuite.com/wiki/W1';
-  const plan = resolvePlan(realConfig, `?to=${encodeURIComponent(to)}&d=3&loader=dots&theme=light&lang=zh&accent=10b981&title=Xin%20ch%C3%A0o&steps=A|B|C`, CHROME);
+  const plan = resolvePlan(openConfig, `?to=${encodeURIComponent(to)}&d=3&loader=dots&theme=light&lang=zh&accent=10b981&title=Xin%20ch%C3%A0o&steps=A|B|C`, CHROME);
   assert.equal(plan.ok, true);
   assert.equal(plan.target, to);
   assert.equal(plan.delay, 3);
@@ -71,14 +74,14 @@ test('?to= hợp lệ + tuỳ chọn qua URL', () => {
 
 test('giá trị rác trong URL rơi về mặc định', () => {
   const to = encodeURIComponent('https://acme.larksuite.com/docx/x');
-  const plan = resolvePlan(realConfig, `?to=${to}&d=abc&loader=<script>&theme=neon&open=hack&accent=red`, CHROME);
+  const plan = resolvePlan(openConfig, `?to=${to}&d=abc&loader=<script>&theme=neon&open=hack&accent=red`, CHROME);
   assert.equal(plan.delay, 5);
   assert.equal(plan.loader, 'orbit');
   assert.equal(plan.theme, 'dark');
   assert.equal(plan.openIn, 'auto');
   assert.equal(plan.accent, '#3b82f6');
-  assert.equal(resolvePlan(realConfig, `?to=${to}&d=9999`).delay, 120);
-  assert.equal(resolvePlan(realConfig, `?to=${to}&d=-5`).delay, 0);
+  assert.equal(resolvePlan(openConfig, `?to=${to}&d=9999`).delay, 120);
+  assert.equal(resolvePlan(openConfig, `?to=${to}&d=-5`).delay, 0);
 });
 
 test('allowQueryText=false bỏ qua câu chữ từ URL', () => {
@@ -117,7 +120,7 @@ test('buildShareUrl ↔ resolvePlan khứ hồi', () => {
     accent: '#ff0066',
   };
   const url = buildShareUrl('https://x.github.io/lark-custom-loading/index.html', opts);
-  const plan = resolvePlan(realConfig, new URL(url).search, CHROME);
+  const plan = resolvePlan(openConfig, new URL(url).search, CHROME);
   assert.equal(plan.ok, true);
   assert.equal(plan.target, opts.to);
   assert.equal(plan.title, opts.title);

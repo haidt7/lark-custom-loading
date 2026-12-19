@@ -20,7 +20,8 @@ Phiên bản đầu tiên dưới tên **lark-custom-loading**, viết lại t�
 - 5 kiểu loader, giao diện sáng/tối/tự động, màu nhấn, danh sách bước.
 - Tiếng Việt, English, 中文.
 - Đếm ngược tạm dừng khi rời tab, phím tắt Enter/Esc, hỗ trợ giảm chuyển động.
-- 39 test bằng `node:test`, CI trên GitHub Actions.
+- 42 test bằng `node:test`, CI trên GitHub Actions.
+- Script dự phòng: webview không chạy được ES module vẫn chuyển hướng như bản cũ.
 - Tài liệu: README, `docs/`, SECURITY, CONTRIBUTING, giấy phép MIT.
 
 ### Giữ nguyên

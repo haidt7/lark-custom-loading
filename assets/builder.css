@@ -95,3 +95,5 @@ input[type='color'] { padding: 2px; height: 42px; }
 
 label.check { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--text); }
 label.check input { width: auto; }
+.site-notes { max-width: 1180px; margin: 0 auto 18px; padding: 12px 16px; border-radius: 12px; background: rgba(250, 204, 21, 0.12); color: #facc15; font-size: 14px; }
+.site-notes p { margin: 4px 0; }

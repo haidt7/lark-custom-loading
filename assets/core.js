@@ -215,7 +215,9 @@ export function resolvePlan(config = {}, search = '', ua = '', now = Date.now())
 }
 
 /** Dựng URL chia sẻ cho trang loading (dùng trong Builder). */
-export function buildShareUrl(baseUrl, options = {}) {
+export function buildShareUrl(baseUrl, options = {}, defaults = DEFAULTS) {
+  // So với defaults của config đang chạy (không phải mặc định gốc), để link mở đúng cài đặt đã chọn.
+  const base = { ...DEFAULTS, ...defaults };
   const url = new URL(baseUrl);
   url.search = '';
   url.hash = '';
@@ -224,17 +226,17 @@ export function buildShareUrl(baseUrl, options = {}) {
   };
   if (options.route) set('r', options.route);
   else set('to', options.to);
-  if (options.delay !== undefined && options.delay !== DEFAULTS.delay) set('d', options.delay);
-  if (options.loader && options.loader !== DEFAULTS.loader) set('loader', options.loader);
-  if (options.theme && options.theme !== DEFAULTS.theme) set('theme', options.theme);
-  if (options.lang && options.lang !== 'auto') set('lang', options.lang);
-  if (options.openIn && options.openIn !== 'auto') set('open', options.openIn);
-  if (options.accent && cleanAccent(options.accent) !== DEFAULTS.accent) set('accent', cleanAccent(options.accent).slice(1));
+  if (options.delay !== undefined && options.delay !== base.delay) set('d', options.delay);
+  if (options.loader && options.loader !== base.loader) set('loader', options.loader);
+  if (options.theme && options.theme !== base.theme) set('theme', options.theme);
+  if (options.lang && options.lang !== base.lang) set('lang', options.lang);
+  if (options.openIn && options.openIn !== base.openIn) set('open', options.openIn);
+  if (options.accent && cleanAccent(options.accent) !== cleanAccent(base.accent)) set('accent', cleanAccent(options.accent).slice(1));
   set('title', cleanText(options.title || ''));
   set('msg', cleanText(options.message || ''));
   const steps = cleanSteps(options.steps || []);
   if (steps.length) set('steps', steps.join('|'));
-  if (options.autoRedirect === false) set('auto', '0');
+  if (options.autoRedirect !== undefined && options.autoRedirect !== base.autoRedirect) set('auto', options.autoRedirect ? '1' : '0');
   if (options.preview) set('preview', '1');
   return url.toString();
 }

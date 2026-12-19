@@ -106,7 +106,7 @@ test('autoRedirect: route, mặc định, tham số ?auto=', () => {
   assert.equal(parseBool('rác', true), true);
   const url = buildShareUrl('https://x.io/', { to: 'https://a.larksuite.com/docx/1', autoRedirect: false });
   assert.equal(new URL(url).searchParams.get('auto'), '0');
-  assert.equal(resolvePlan(real, new URL(url).search).autoRedirect, false);
+  assert.equal(resolvePlan({ ...real, allowedHosts: ['a.larksuite.com'] }, new URL(url).search).autoRedirect, false);
 });
 
 // ---------- 4. Link Hub ----------
@@ -179,4 +179,28 @@ test('validateConfig cảnh báo route trùng link và hết hạn', () => {
   assert.ok(warnings.some((w) => w.includes('trùng link')));
   assert.ok(warnings.some((w) => w.includes('hết hạn')));
   assert.ok(warnings.some((w) => w.includes('múi giờ')));
+});
+
+// ---------- Sửa sau review ----------
+test('buildShareUrl so với defaults của config đang chạy', () => {
+  const siteDefaults = { theme: 'auto', delay: 3, lang: 'vi' };
+  const url = new URL(buildShareUrl('https://x.io/', { to: 'https://a.larksuite.com/docx/1', theme: 'dark', delay: 5, lang: 'vi' }, siteDefaults));
+  assert.equal(url.searchParams.get('theme'), 'dark');
+  assert.equal(url.searchParams.get('d'), '5');
+  assert.equal(url.searchParams.has('lang'), false);
+  const cfg = { defaults: { ...siteDefaults }, allowedHosts: ['a.larksuite.com'] };
+  const plan = resolvePlan(cfg, url.search);
+  assert.equal(plan.theme, 'dark');
+  assert.equal(plan.delay, 5);
+});
+
+test('config.json thật chỉ cho tenant của mình, chặn tenant khác qua ?to=', () => {
+  const other = resolvePlan(real, '?to=' + encodeURIComponent('https://evil.sg.larksuite.com/share/base/form/x'));
+  assert.equal(other.error, 'host_not_allowed');
+  assert.deepEqual(validateConfig(real).warnings, []);
+});
+
+test('validator cảnh báo khi không khai báo allowQueryTarget mà dùng host rộng', () => {
+  const { warnings } = validateConfig({ allowedHosts: ['*.larksuite.com'], routes: {} });
+  assert.ok(warnings.some((w) => w.includes('allowQueryTarget')));
 });

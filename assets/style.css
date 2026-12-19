@@ -283,6 +283,7 @@ body {
 
 /* ===== Trạng thái ===== */
 [data-state='loading'] .card { visibility: hidden; }
+[data-state='fallback'] .chip, [data-state='fallback'] .actions, [data-state='fallback'] .progress, [data-state='fallback'] .hint { display: none; }
 [data-state='cancelled'] .loader { animation-play-state: paused; }
 [data-state='cancelled'] .loader * { animation-play-state: paused; }
 [data-state='cancelled'] .progress-fill { opacity: 0.4; }

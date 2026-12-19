@@ -43,6 +43,7 @@ const PRESETS = {
 };
 
 let allowedHosts = DEFAULT_ALLOWED_HOSTS;
+let siteDefaults = { ...DEFAULTS };
 let previewTimer = 0;
 
 async function loadAllowedHosts() {
@@ -50,6 +51,8 @@ async function loadAllowedHosts() {
     const res = await fetch('config.json', { cache: 'no-store' });
     const cfg = await res.json();
     if (Array.isArray(cfg.allowedHosts) && cfg.allowedHosts.length) allowedHosts = cfg.allowedHosts;
+    siteDefaults = { ...DEFAULTS, ...(cfg.defaults || {}) };
+    applySiteDefaults();
   } catch {
     /* dùng danh sách mặc định */
   }
@@ -60,6 +63,24 @@ function localToIso(value) {
   if (!value) return null;
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
+/** Đưa defaults của config lên form và báo khi trang không nhận link/câu chữ qua URL. */
+function applySiteDefaults() {
+  const d = siteDefaults;
+  $('f-delay').value = String(Math.min(30, d.delay));
+  $('f-loader').value = d.loader;
+  $('f-theme').value = d.theme;
+  $('f-lang').value = d.lang;
+  $('f-open').value = d.openIn;
+  $('f-accent').value = /^#[0-9a-f]{6}$/i.test(d.accent) ? d.accent : '#3b82f6';
+  $('f-auto').checked = d.autoRedirect !== false;
+  const notes = [];
+  if (!d.allowQueryTarget) notes.push('Trang đang tắt ?to= (allowQueryTarget: false): link chia sẻ trực tiếp sẽ không chạy, hãy dùng route trong config.json và link ngắn.');
+  if (!d.allowQueryText) notes.push('Trang đang tắt câu chữ qua URL (allowQueryText: false): tiêu đề, lời nhắn và các bước chỉ có tác dụng khi lưu thành route.');
+  const box = $('site-notes');
+  box.hidden = notes.length === 0;
+  box.replaceChildren(...notes.map((n) => Object.assign(document.createElement('p'), { textContent: n })));
 }
 
 function readForm() {
@@ -119,13 +140,14 @@ function routeJson(opts) {
   if (title) entry.title = title;
   if (message) entry.message = message;
   if (opts.steps.length) entry.steps = opts.steps.slice(0, 6);
-  if (opts.delay !== DEFAULTS.delay) entry.delay = opts.delay;
-  if (opts.loader !== DEFAULTS.loader) entry.loader = opts.loader;
-  if (opts.theme !== DEFAULTS.theme) entry.theme = opts.theme;
-  if (opts.lang !== 'auto') entry.lang = opts.lang;
-  if (opts.openIn !== 'auto') entry.openIn = opts.openIn;
-  if (opts.accent && opts.accent.toLowerCase() !== DEFAULTS.accent) entry.accent = opts.accent.toLowerCase();
-  if (!opts.autoRedirect) entry.autoRedirect = false;
+  const d = siteDefaults;
+  if (opts.delay !== d.delay) entry.delay = opts.delay;
+  if (opts.loader !== d.loader) entry.loader = opts.loader;
+  if (opts.theme !== d.theme) entry.theme = opts.theme;
+  if (opts.lang !== d.lang) entry.lang = opts.lang;
+  if (opts.openIn !== d.openIn) entry.openIn = opts.openIn;
+  if (opts.accent && opts.accent.toLowerCase() !== String(d.accent).toLowerCase()) entry.accent = opts.accent.toLowerCase();
+  if (opts.autoRedirect !== (d.autoRedirect !== false)) entry.autoRedirect = opts.autoRedirect;
   if (opts.activeFrom) entry.activeFrom = opts.activeFrom;
   if (opts.activeUntil) entry.activeUntil = opts.activeUntil;
   if (opts.closedTo && checkTarget(opts.closedTo, allowedHosts).ok) entry.closedTo = opts.closedTo;
@@ -151,7 +173,7 @@ function update() {
 
   // Link chia sẻ luôn mang ?to=; tên route chỉ dùng cho đoạn config và link ngắn.
   const inline = { ...opts, route: undefined };
-  const share = buildShareUrl(pageUrl, inline);
+  const share = buildShareUrl(pageUrl, inline, siteDefaults);
   $('out-url').value = share;
   $('out-open').href = share;
 
@@ -161,7 +183,7 @@ function update() {
 
   clearTimeout(previewTimer);
   previewTimer = setTimeout(() => {
-    $('preview').src = buildShareUrl(pageUrl, { ...inline, preview: true });
+    $('preview').src = buildShareUrl(pageUrl, { ...inline, preview: true }, siteDefaults);
   }, 350);
 }
 

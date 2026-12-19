@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/haidt7/loading.git"
+    "url": "https://github.com/haidt7/lark-custom-loading.git"
   },
   "keywords": ["lark", "feishu", "larksuite", "redirect", "loading-page", "github-pages", "base", "bitable"],
   "engines": { "node": ">=18" },

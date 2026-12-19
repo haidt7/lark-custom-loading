@@ -21,9 +21,8 @@
     ]
   },
   "allowedHosts": [
-    "*.larksuite.com",
-    "*.feishu.cn",
-    "*.larkoffice.com"
+    "upbasevn.sg.larksuite.com",
+    "applink.larksuite.com"
   ],
   "defaultRoute": "feedback",
   "routes": {

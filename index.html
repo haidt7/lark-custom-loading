@@ -61,6 +61,22 @@
         <p class="noscript">JavaScript is off. Redirecting in 10 seconds…</p>
     </noscript>
 
+    <script>
+        // Dự phòng khi app.js không chạy được (webview cũ không hỗ trợ ES module, lỗi tải file…).
+        // Link gốc (không tham số) vẫn chuyển tới route mặc định sau 10 giây như bản cũ.
+        (function () {
+            var FALLBACK_URL = 'https://upbasevn.sg.larksuite.com/app/ZvxKbl64sa67cJs7ZMnlT8wsgxf?from=from_copylink';
+            var root = document.documentElement;
+            setTimeout(function () {
+                if (root.getAttribute('data-state') !== 'loading') return;
+                root.setAttribute('data-state', 'fallback');
+                if (/[?&](r|to)=/.test(location.search)) return;
+                setTimeout(function () {
+                    if (root.getAttribute('data-state') === 'fallback') location.replace(FALLBACK_URL);
+                }, 7000);
+            }, 3000);
+        })();
+    </script>
     <script type="module" src="assets/app.js"></script>
 </body>
 </html>

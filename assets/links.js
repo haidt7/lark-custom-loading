@@ -40,7 +40,7 @@ export function hubEntries(config, now = Date.now()) {
     .filter(Boolean);
 }
 
-function render(entries, lang, query) {
+function render(entries, lang, query, demo = false) {
   const groups = $('groups');
   groups.replaceChildren();
   const q = fold(query.trim());
@@ -64,7 +64,7 @@ function render(entries, lang, query) {
     h2.textContent = name;
     const list = document.createElement('div');
     list.className = 'hub-list';
-    for (const e of items) list.appendChild(card(e, lang));
+    for (const e of items) list.appendChild(card(e, lang, demo));
     section.append(h2, list);
     groups.appendChild(section);
   }
@@ -74,10 +74,10 @@ function render(entries, lang, query) {
   $('empty').textContent = t(lang, 'hub.empty');
 }
 
-function card(e, lang) {
+function card(e, lang, demo) {
   const a = document.createElement('a');
   a.className = 'hub-card';
-  a.href = `index.html?r=${encodeURIComponent(e.id)}`;
+  a.href = `index.html?r=${encodeURIComponent(e.id)}${demo ? '&demo=1' : ''}`;
   const closed = e.state === 'closed' && !e.hasClosedTo;
   if (closed || e.state === 'not_open') a.classList.add('muted');
 
@@ -113,9 +113,10 @@ function card(e, lang) {
 
 async function main() {
   let config = {};
+  const demo = new URLSearchParams(location.search).get('demo') === '1';
   try {
     // ?demo=1 đọc config mẫu để xem thử giao diện.
-    const file = new URLSearchParams(location.search).get('demo') === '1' ? 'config.example.json' : 'config.json';
+    const file = demo ? 'config.example.json' : 'config.json';
     const res = await fetch(file, { cache: 'no-store' });
     config = await res.json();
   } catch {
@@ -139,7 +140,7 @@ async function main() {
   search.placeholder = t(lang, 'hub.search');
   search.value = new URLSearchParams(location.search).get('q') || '';
   const entries = hubEntries(config);
-  const draw = () => render(entries, lang, search.value);
+  const draw = () => render(entries, lang, search.value, demo);
   search.addEventListener('input', draw);
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && document.activeElement !== search) {
