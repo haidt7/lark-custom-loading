@@ -1,0 +1,14 @@
+name: Đề xuất tính năng
+description: Ý tưởng giúp trang chờ hữu ích hơn cho người dùng Lark
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Bạn đang gặp vấn đề gì?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Bạn muốn nó hoạt động thế nào?

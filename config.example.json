@@ -1,0 +1,100 @@
+{
+  "$schema": "./config.schema.json",
+  "brand": {
+    "name": "Acme Team",
+    "logo": ""
+  },
+  "defaults": {
+    "delay": 5,
+    "loader": "orbit",
+    "theme": "auto",
+    "lang": "auto",
+    "openIn": "auto",
+    "accent": "#3b82f6",
+    "allowQueryTarget": false,
+    "allowQueryText": false,
+    "showSource": true,
+    "autoRedirect": true,
+    "passParams": [
+      "prefill_*",
+      "utm_*"
+    ]
+  },
+  "allowedHosts": [
+    "acme.sg.larksuite.com",
+    "applink.larksuite.com"
+  ],
+  "defaultRoute": "home",
+  "routes": {
+    "home": {
+      "to": "https://acme.sg.larksuite.com/wiki/WikiTokenExample",
+      "title": "Đang mở Wiki nội bộ",
+      "listed": true,
+      "group": "Chung",
+      "description": "Sổ tay, quy định và hướng dẫn chung của team."
+    },
+    "gopy": {
+      "to": "https://acme.sg.larksuite.com/share/base/form/shrFormTokenExample",
+      "title": "Gửi góp ý cho team",
+      "message": "Biểu mẫu mất khoảng 2 phút, không bắt buộc đăng nhập.",
+      "loader": "ring",
+      "delay": 4,
+      "listed": true,
+      "group": "Chung",
+      "description": "Góp ý ẩn danh, link có thể điền sẵn bằng ?prefill_Phòng ban=..."
+    },
+    "cam-on": {
+      "to": "https://acme.sg.larksuite.com/app/BaseAppTokenExample",
+      "title": "Cảm ơn bạn đã phản hồi!",
+      "message": "Chúng tôi đang chuyển bạn sang trang theo dõi phản hồi.",
+      "steps": [
+        "Đã nhận phản hồi",
+        "Đã chuyển tới người phụ trách",
+        "Mở trang theo dõi"
+      ],
+      "delay": 8,
+      "accent": "#10b981",
+      "passParams": [
+        "prefill_*"
+      ]
+    },
+    "onboarding": {
+      "to": "https://acme.sg.larksuite.com/docx/DocTokenExample",
+      "title": "Chào mừng thành viên mới",
+      "message": "Tài liệu hướng dẫn sẽ mở trong app Lark của bạn.",
+      "openIn": "app",
+      "delay": 6,
+      "listed": true,
+      "group": "Nhân sự"
+    },
+    "vao-nhom": {
+      "to": "https://applink.larksuite.com/client/chat/chatter/add_by_link?link_token=ChatTokenExample",
+      "title": "Tham gia nhóm chat dự án",
+      "loader": "pulse",
+      "delay": 3,
+      "listed": true,
+      "group": "Dự án"
+    },
+    "dang-ky-workshop": {
+      "to": "https://acme.sg.larksuite.com/share/base/form/shrWorkshopExample",
+      "title": "Đăng ký Workshop AI tháng 1",
+      "message": "Form đăng ký đóng lúc 17:00 ngày 31/01/2027.",
+      "activeFrom": "2027-01-05T08:00:00+07:00",
+      "activeUntil": "2027-01-31T17:00:00+07:00",
+      "closedTo": "https://acme.sg.larksuite.com/wiki/WorkshopRecapExample",
+      "closedTitle": "Đã hết hạn đăng ký",
+      "closedMessage": "Đang mở trang tổng kết workshop.",
+      "listed": true,
+      "group": "Sự kiện",
+      "loader": "ring"
+    },
+    "link-ngoai": {
+      "to": "https://acme.sg.larksuite.com/file/ContractFileExample",
+      "title": "Bạn sắp mở hợp đồng mẫu",
+      "message": "Tệp chứa thông tin nội bộ. Chỉ mở khi bạn đang dùng máy công ty.",
+      "autoRedirect": false,
+      "listed": true,
+      "group": "Pháp chế"
+    }
+  }
+}

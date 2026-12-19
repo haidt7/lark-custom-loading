@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Link Hub</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/links.css">
+</head>
+<body class="hub">
+    <header class="hub-header">
+        <div id="brand" class="brand" hidden></div>
+        <h1 id="hub-title">Link Hub</h1>
+        <p id="hub-subtitle"></p>
+        <div class="hub-tools">
+            <input id="search" type="search" autocomplete="off">
+            <span id="count" class="hub-count"></span>
+        </div>
+    </header>
+
+    <main id="groups" class="hub-groups" aria-live="polite"></main>
+    <p id="empty" class="hub-empty" hidden></p>
+
+    <script type="module" src="assets/links.js"></script>
+</body>
+</html>

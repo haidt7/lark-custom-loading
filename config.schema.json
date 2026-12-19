@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lark loading page config",
+  "type": "object",
+  "properties": {
+    "brand": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "logo": {
+          "type": "string",
+          "description": "Đường dẫn tương đối (assets/logo.png) hoặc https://"
+        }
+      }
+    },
+    "defaults": {
+      "$ref": "#/$defs/options"
+    },
+    "allowedHosts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(\\*\\.)?[a-z0-9.-]+$"
+      },
+      "description": "Chỉ chuyển hướng tới các host này. Dùng *.domain để gồm cả subdomain."
+    },
+    "defaultRoute": {
+      "type": "string",
+      "description": "Route dùng khi URL không có ?r= hoặc ?to="
+    },
+    "routes": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-zA-Z0-9_-]{1,40}$"
+      },
+      "additionalProperties": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/options"
+          },
+          {
+            "type": "object",
+            "required": [
+              "to"
+            ],
+            "properties": {
+              "to": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "steps": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "activeFrom": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Thời điểm bắt đầu mở link (ISO-8601, nên có múi giờ)."
+              },
+              "activeUntil": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Thời điểm đóng link."
+              },
+              "closedTo": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://",
+                "description": "Link thay thế sau khi đóng."
+              },
+              "closedTitle": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "closedMessage": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "listed": {
+                "type": "boolean",
+                "description": "Hiện trên Link Hub (links.html)."
+              },
+              "group": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 160
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "options": {
+      "type": "object",
+      "properties": {
+        "delay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "loader": {
+          "enum": [
+            "orbit",
+            "ring",
+            "bar",
+            "dots",
+            "pulse"
+          ]
+        },
+        "theme": {
+          "enum": [
+            "dark",
+            "light",
+            "auto"
+          ]
+        },
+        "lang": {
+          "enum": [
+            "auto",
+            "vi",
+            "en",
+            "zh"
+          ]
+        },
+        "openIn": {
+          "enum": [
+            "auto",
+            "web",
+            "app"
+          ]
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "allowQueryTarget": {
+          "type": "boolean"
+        },
+        "allowQueryText": {
+          "type": "boolean"
+        },
+        "showSource": {
+          "type": "boolean"
+        },
+        "autoRedirect": {
+          "type": "boolean",
+          "description": "false: không tự chuyển, người xem phải bấm nút."
+        },
+        "passParams": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "const": "*"
+            }
+          },
+          "description": "Tham số chuyển tiếp sang link đích, vd [\"prefill_*\", \"utm_*\"]."
+        }
+      }
+    }
+  }
+}
