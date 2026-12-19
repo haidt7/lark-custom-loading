@@ -1,0 +1,61 @@
+body.hub { display: block; padding: 48px 20px 64px; }
+
+.hub-header { max-width: 960px; margin: 0 auto 28px; text-align: center; }
+.hub-header .brand { margin: 0 0 10px; }
+.hub-header h1 { margin: 0 0 6px; font-size: 30px; }
+.hub-header p { margin: 0 0 20px; color: var(--muted); }
+
+.hub-tools { display: flex; gap: 12px; align-items: center; justify-content: center; }
+.hub-tools input {
+    flex: 0 1 520px;
+    min-width: 0;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+.hub-tools input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); border-color: var(--accent); }
+.hub-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.hub-groups { max-width: 960px; margin: 0 auto; display: grid; gap: 28px; }
+.hub-group h2 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.hub-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+.hub-card {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+}
+.hub-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.hub-card:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+.hub-card.muted { opacity: 0.55; }
+
+.hub-icon {
+    flex: none;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    color: var(--accent);
+    background: var(--chip);
+}
+.hub-body { display: grid; gap: 3px; min-width: 0; }
+.hub-body strong { font-size: 15px; }
+.hub-meta { font-size: 12px; color: var(--accent); }
+.hub-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.hub-badge {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: var(--border); color: var(--muted);
+}
+.hub-empty { text-align: center; color: var(--muted); }

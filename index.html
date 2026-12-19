@@ -1,92 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi" data-theme="dark" data-loader="orbit" data-state="loading">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="color-scheme" content="dark light">
     <title>Processing</title>
-    <style>
-        /* Cài đặt nền tràn màn hình và căn giữa */
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #0f172a;
-            display: flex;
-            flex-direction: column; /* Sắp xếp vòng xoay và chữ theo chiều dọc */
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        /* Hiệu ứng vòng xoay bên ngoài */
-        .loader {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            border: 4px solid transparent;
-            border-top-color: #3b82f6;
-            border-bottom-color: #3b82f6;
-            animation: spin 1.5s linear infinite;
-            position: relative;
-            margin-bottom: 30px; /* Khoảng cách giữa vòng xoay và chữ */
-        }
-
-        /* Hiệu ứng vòng xoay bên trong */
-        .loader::before {
-            content: "";
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            border-radius: 50%;
-            border: 4px solid transparent;
-            border-left-color: #38bdf8;
-            border-right-color: #38bdf8;
-            animation: spin-reverse 1s linear infinite;
-        }
-
-        /* Chữ hiển thị */
-        .loading-text {
-            color: #e2e8f0; /* Màu xám trắng hiện đại */
-            font-size: 18px;
-            letter-spacing: 1.5px;
-            animation: pulse 1.5s infinite; /* Hiệu ứng chớp tắt nhẹ nhàng */
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes spin-reverse {
-            0% { transform: rotate(360deg); }
-            100% { transform: rotate(0deg); }
-        }
-
-        /* Hiệu ứng nhịp đập cho chữ */
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/style.css">
+    <noscript>
+        <!-- Trình duyệt tắt JavaScript: vẫn chuyển tới route mặc định như bản cũ. -->
+        <meta http-equiv="refresh" content="10;url=https://upbasevn.sg.larksuite.com/app/ZvxKbl64sa67cJs7ZMnlT8wsgxf?from=from_copylink">
+    </noscript>
 </head>
 <body>
+    <main class="card" aria-live="polite">
+        <div id="brand" class="brand" hidden></div>
+        <p id="preview-badge" class="preview-badge" hidden></p>
 
-    <div class="loader"></div>
-    <div class="loading-text">We are Processing your feedback...</div>
+        <div class="visual" aria-hidden="true">
+            <div class="loader loader-orbit"></div>
+            <svg class="loader loader-ring" viewBox="0 0 120 120">
+                <circle class="ring-track" cx="60" cy="60" r="52"/>
+                <circle id="ring-fill" class="ring-fill" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="loader loader-dots"><i></i><i></i><i></i></div>
+            <div class="loader loader-pulse"></div>
+            <div class="loader loader-bar"><i></i></div>
+            <div id="status-icon" class="status-icon"></div>
+        </div>
 
-    <script>
-        // Link Larksuite đích
-        const targetUrl = "https://upbasevn.sg.larksuite.com/app/ZvxKbl64sa67cJs7ZMnlT8wsgxf?from=from_copylink";
-        
-        // Tự động chuyển hướng sau 5000 mili-giây (5 giây)
-        setTimeout(() => {
-            window.location.href = targetUrl;
-        }, 10000);
-    </script>
+        <div id="chip" class="chip">
+            <span id="chip-label">…</span>
+            <span id="chip-host" class="chip-host"></span>
+        </div>
 
+        <h1 id="title" class="title">We are Processing your feedback...</h1>
+        <p id="message" class="message"></p>
+
+        <ol id="steps" class="steps" hidden></ol>
+
+        <div id="progress" class="progress" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+        <p id="countdown" class="countdown"></p>
+
+        <div id="actions" class="actions">
+            <a id="btn-go" class="btn btn-primary" href="#" rel="noopener"><span>Open now</span></a>
+            <a id="btn-app" class="btn btn-secondary" href="#" rel="noopener" hidden><span>Open in Lark</span></a>
+            <div class="actions-row">
+                <button id="btn-cancel" class="btn btn-ghost" type="button"><span>Cancel</span></button>
+                <button id="btn-copy" class="btn btn-ghost" type="button"><span>Copy link</span></button>
+            </div>
+        </div>
+
+        <p id="until" class="env" hidden></p>
+        <p id="env" class="env" hidden></p>
+        <p id="hint" class="hint"></p>
+    </main>
+
+    <noscript>
+        <p class="noscript">JavaScript is off. Redirecting in 10 seconds…</p>
+    </noscript>
+
+    <script type="module" src="assets/app.js"></script>
 </body>
 </html>

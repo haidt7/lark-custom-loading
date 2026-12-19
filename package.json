@@ -1,0 +1,19 @@
+{
+  "name": "lark-custom-loading",
+  "version": "1.0.0",
+  "description": "Trang chờ chuyển hướng tuỳ biến cho link Lark / Feishu: nhận diện loại tài liệu, mở bằng app Lark, hẹn giờ, Link Hub. Không cần server, không phụ thuộc thư viện.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haidt7/loading.git"
+  },
+  "keywords": ["lark", "feishu", "larksuite", "redirect", "loading-page", "github-pages", "base", "bitable"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/validate-config.mjs config.json config.example.json",
+    "serve": "python -m http.server 8080"
+  }
+}

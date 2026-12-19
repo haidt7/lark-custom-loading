@@ -1,0 +1,21 @@
+name: Báo lỗi
+description: Trang chờ, Builder hoặc Link Hub chạy không đúng
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra?
+      description: Đừng dán link Lark nội bộ thật, hãy thay token bằng XXX.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cách tái hiện
+      placeholder: "1. Mở index.html?r=...\n2. ..."
+  - type: input
+    id: env
+    attributes:
+      label: Trình duyệt / thiết bị
+      placeholder: Chrome 131 trên Windows, app Lark 7.x trên iOS…

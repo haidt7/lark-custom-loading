@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Builder · Trang chờ chuyển hướng cho Lark</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/builder.css">
+</head>
+<body class="builder">
+    <header class="b-header">
+        <h1>Builder trang chờ cho Lark</h1>
+        <p>Dán link Lark (Base, biểu mẫu, tài liệu, Wiki, nhóm chat…), chỉnh câu chữ rồi sao chép link chia sẻ.</p>
+    </header>
+
+    <div class="b-layout">
+        <form id="form" class="b-panel" autocomplete="off">
+            <fieldset>
+                <legend>1. Link đích</legend>
+                <label for="f-to">Link Lark</label>
+                <input id="f-to" name="to" type="url" placeholder="https://your-team.sg.larksuite.com/base/..." required>
+                <div id="detect" class="detect" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Nội dung</legend>
+                <label for="f-title">Tiêu đề <small>(để trống thì tự sinh theo loại link)</small></label>
+                <input id="f-title" name="title" maxlength="160" placeholder="Cảm ơn bạn đã gửi phản hồi!">
+                <label for="f-msg">Lời nhắn</label>
+                <input id="f-msg" name="message" maxlength="160" placeholder="Chúng tôi sẽ phản hồi trong 24 giờ.">
+                <label for="f-steps">Các bước hiển thị <small>(mỗi dòng một bước, tối đa 6)</small></label>
+                <textarea id="f-steps" name="steps" rows="3" placeholder="Đã nhận phản hồi&#10;Đang chuyển tới người phụ trách"></textarea>
+                <div class="presets" id="presets">
+                    <span>Mẫu nhanh:</span>
+                    <button type="button" data-preset="feedback">Sau khi gửi form</button>
+                    <button type="button" data-preset="onboarding">Onboarding</button>
+                    <button type="button" data-preset="event">Sự kiện / đăng ký</button>
+                    <button type="button" data-preset="moved">Tài liệu đã chuyển chỗ</button>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>3. Hiển thị</legend>
+                <div class="grid-2">
+                    <div>
+                        <label for="f-delay">Thời gian chờ: <output id="o-delay">5</output> giây</label>
+                        <input id="f-delay" name="delay" type="range" min="0" max="30" value="5">
+                    </div>
+                    <div>
+                        <label for="f-loader">Kiểu loader</label>
+                        <select id="f-loader" name="loader">
+                            <option value="orbit">Orbit (hai vòng xoay)</option>
+                            <option value="ring">Ring (vòng tiến trình)</option>
+                            <option value="bar">Bar (thanh chạy)</option>
+                            <option value="dots">Dots (ba chấm)</option>
+                            <option value="pulse">Pulse (nhịp đập)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f-theme">Giao diện</label>
+                        <select id="f-theme" name="theme">
+                            <option value="dark">Tối</option>
+                            <option value="light">Sáng</option>
+                            <option value="auto">Theo máy người xem</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f-lang">Ngôn ngữ</label>
+                        <select id="f-lang" name="lang">
+                            <option value="auto">Theo trình duyệt</option>
+                            <option value="vi">Tiếng Việt</option>
+                            <option value="en">English</option>
+                            <option value="zh">中文</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f-open">Mở bằng</label>
+                        <select id="f-open" name="openIn">
+                            <option value="auto">Tự động (trình duyệt, kèm nút mở app)</option>
+                            <option value="web">Luôn mở trên web</option>
+                            <option value="app">Ưu tiên app Lark</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f-accent">Màu nhấn</label>
+                        <input id="f-accent" name="accent" type="color" value="#3b82f6">
+                    </div>
+                </div>
+                <label class="check"><input id="f-auto" name="autoRedirect" type="checkbox" checked> Tự động chuyển khi hết giờ chờ <small>(bỏ chọn: người xem phải bấm "Mở ngay")</small></label>
+            </fieldset>
+
+            <fieldset>
+                <legend>4. Kết quả</legend>
+                <label for="out-url">Link chia sẻ <small>(dán vào chỗ "chuyển hướng sau khi gửi" của biểu mẫu, tin nhắn, QR…)</small></label>
+                <div class="copy-row">
+                    <input id="out-url" readonly>
+                    <button type="button" class="btn btn-primary" data-copy="out-url">Sao chép</button>
+                </div>
+                <div class="copy-row">
+                    <a id="out-open" class="btn btn-secondary" target="_blank" rel="noopener">Mở thử trong tab mới</a>
+                </div>
+
+                <label for="f-route">Hoặc lưu thành route trong <code>config.json</code> <small>(link ngắn, ẩn link gốc)</small></label>
+                <input id="f-route" name="route" pattern="[a-zA-Z0-9_-]{1,40}" placeholder="vd: gop-y">
+                <div class="grid-2">
+                    <div>
+                        <label for="f-from">Mở link từ <small>(tuỳ chọn)</small></label>
+                        <input id="f-from" name="activeFrom" type="datetime-local">
+                    </div>
+                    <div>
+                        <label for="f-until">Đóng link lúc <small>(tuỳ chọn)</small></label>
+                        <input id="f-until" name="activeUntil" type="datetime-local">
+                    </div>
+                </div>
+                <label for="f-closed">Sau khi đóng thì chuyển tới <small>(để trống: báo "đã đóng")</small></label>
+                <input id="f-closed" name="closedTo" type="url" placeholder="https://your-team.sg.larksuite.com/wiki/...">
+                <label for="f-group">Nhóm trên Link Hub <small>(để trống: không hiện trên Link Hub)</small></label>
+                <input id="f-group" name="group" maxlength="40" placeholder="vd: Nhân sự">
+                <div class="copy-row">
+                    <textarea id="out-json" rows="7" readonly></textarea>
+                    <button type="button" class="btn btn-secondary" data-copy="out-json">Sao chép</button>
+                </div>
+                <div class="copy-row">
+                    <input id="out-short" readonly placeholder="Link ngắn sẽ hiện khi bạn đặt tên route">
+                    <button type="button" class="btn btn-secondary" data-copy="out-short">Sao chép</button>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>5. Tạo hàng loạt</legend>
+                <label for="f-batch">Mỗi dòng: <code>tên-route, link Lark, tiêu đề (tuỳ chọn)</code></label>
+                <textarea id="f-batch" rows="4" placeholder="gop-y, https://team.sg.larksuite.com/share/base/form/shr..., Gửi góp ý&#10;so-tay, https://team.sg.larksuite.com/wiki/..., Sổ tay nhân viên"></textarea>
+                <button type="button" id="btn-batch" class="btn btn-secondary">Tạo routes</button>
+                <div id="batch-report" class="batch-report" aria-live="polite"></div>
+                <textarea id="out-batch" rows="6" readonly hidden></textarea>
+            </fieldset>
+        </form>
+
+        <section class="b-preview">
+            <div class="b-preview-head">
+                <strong>Xem trước</strong>
+                <span>Không chuyển hướng thật</span>
+            </div>
+            <iframe id="preview" title="Xem trước trang chờ" loading="lazy"></iframe>
+        </section>
+    </div>
+
+    <script type="module" src="assets/builder.js"></script>
+</body>
+</html>

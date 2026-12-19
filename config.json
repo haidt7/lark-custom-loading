@@ -1,0 +1,38 @@
+{
+  "$schema": "./config.schema.json",
+  "brand": {
+    "name": "",
+    "logo": ""
+  },
+  "defaults": {
+    "delay": 5,
+    "loader": "orbit",
+    "theme": "dark",
+    "lang": "auto",
+    "openIn": "auto",
+    "accent": "#3b82f6",
+    "allowQueryTarget": true,
+    "allowQueryText": true,
+    "showSource": true,
+    "autoRedirect": true,
+    "passParams": [
+      "prefill_*",
+      "utm_*"
+    ]
+  },
+  "allowedHosts": [
+    "*.larksuite.com",
+    "*.feishu.cn",
+    "*.larkoffice.com"
+  ],
+  "defaultRoute": "feedback",
+  "routes": {
+    "feedback": {
+      "to": "https://upbasevn.sg.larksuite.com/app/ZvxKbl64sa67cJs7ZMnlT8wsgxf?from=from_copylink",
+      "title": "We are Processing your feedback...",
+      "message": "Thanks! Your feedback has been received.",
+      "delay": 10,
+      "lang": "en"
+    }
+  }
+}
